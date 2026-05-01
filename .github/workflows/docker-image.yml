@@ -15,11 +15,6 @@ jobs:
       packages: write
       id-token: write
 
-    # The matrix runs two separate instances of this job simultaneously
-    strategy:
-      matrix:
-        os: [debian] # last ubuntu Dockerfile doesn't not work
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -42,9 +37,9 @@ jobs:
           context: .
           push: true
           # Tags will be: ghcr.io/owner/repo:ubuntu AND ghcr.io/owner/repo:debian
-          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:${{ matrix.os }}
+          tags: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:latest
           # Points to: Dockerfile.ubuntu OR Dockerfile.debian
-          file: Dockerfile.${{ matrix.os }}
-          cache-from: type=gha,scope=${{ matrix.os }}
-          cache-to: type=gha,mode=max,scope=${{ matrix.os }}
+          file: Dockerfile
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
           platforms: linux/amd64
